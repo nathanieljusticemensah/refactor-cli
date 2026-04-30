@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "refactor-cli"
+version = "1.0.0"
+description = "High-performance storage optimisation CLI — find developer artifacts, large files, and duplicates."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Refactor Contributors" },
+]
+keywords = [
+    "cli",
+    "storage",
+    "disk-cleanup",
+    "developer-tools",
+    "duplicates",
+    "node-modules",
+    "rust",
+    "python-cache",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Filesystems",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "typer[all]>=0.12.0",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-mock>=3.12.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/refactor"
+Repository = "https://github.com/your-org/refactor"
+"Bug Tracker" = "https://github.com/your-org/refactor/issues"
+
+[project.scripts]
+# After `pip install -e .`, users run:   refactor scan /path/to/dir
+refactor = "main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+exclude = [
+    "tests/",
+    "*.md",
+    "*.toml",
+    ".git/",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.hatch.metadata]
+allow-direct-references = true

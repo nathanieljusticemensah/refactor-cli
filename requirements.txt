@@ -1,0 +1,11 @@
+# Refactor CLI — Python dependencies
+# ------------------------------------
+# Install with:  pip install -r requirements.txt
+
+# CLI framework — provides Typer's @app.command() decorator, argument/option
+# parsing, help text generation, and shell completion scaffolding.
+typer[all]>=0.12.0
+
+# Terminal rendering — Rich tables, progress bars, spinners, panels, and
+# styled text used throughout main.py.
+rich>=13.7.0
